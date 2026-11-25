@@ -1,4 +1,4 @@
-// IIIF manifests behind "Links to Database" links (manuscripta.se, nb.no, and
+// IIIF manifests behind "Links to Database" links (manuscripta.se, nb.no, NTNU, and
 // static manifests we build for handrit.is and NorS), for the image viewer
 // (js/render/iiif-modal.js). data/iiif_manifests.json (built by
 // data/scripts/build_iiif_index.py) lists the links whose manifest exists; it
@@ -10,6 +10,7 @@
 const IIIF_SOURCES = [
   { prefix: "ms", re: /^https?:\/\/(?:www\.)?manuscripta\.se\/ms\/(\d+)/i },
   { prefix: "nb", re: /^https?:\/\/(?:www\.)?nb\.no\/items\/([0-9a-f]{32})/i },
+  { prefix: "nt", re: /^https?:\/\/ntnu\.tind\.io\/record\/(\d+)/i },
   // handrit.is has no IIIF: the index points at our own static manifests (data/iiif/handrit/).
   { prefix: "hr", re: /^https?:\/\/(?:www\.)?handrit\.is\/manuscript\/view\/[a-z]{2}\/([^/#?\s]+)/i },
   // NorS (sprogsamlinger.ku.dk) has no IIIF either: static manifests in data/iiif/nors/.

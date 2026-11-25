@@ -8,6 +8,8 @@ Recognised links:
                               (also covers Alvin and data.kb.se images, which
                               manuscripta's manifests reference)
   nb.no/items/<id>        ->  https://api.nb.no/catalog/v1/iiif/<id>/manifest
+  ntnu.tind.io/record/<id>
+                          ->  https://ntnu.tind.io/nanna/proxy/iiif/manifest/<id>/
   handrit.is/manuscript/view/<lang>/<id>
                           ->  data/iiif/handrit/<id>.json, a static IIIF Presentation 3
                               manifest written here from the <facsimile> of the
@@ -64,6 +66,8 @@ PROVIDERS = [
      "https://www.manuscripta.se/iiif/{id}/manifest.json"),
     ("nb", re.compile(r"^https?://(?:www\.)?nb\.no/items/([0-9a-f]{32})", re.I),
      "https://api.nb.no/catalog/v1/iiif/{id}/manifest"),
+    ("nt", re.compile(r"^https?://ntnu\.tind\.io/record/(\d+)", re.I),
+     "https://ntnu.tind.io/nanna/proxy/iiif/manifest/{id}/"),
 ]
 
 USER_AGENT = "NordicLaw-iiif-index/1.0"

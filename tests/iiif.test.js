@@ -29,6 +29,12 @@ test("iiifKeyForUrl: manuscripta (with/without www) and nb.no; non-IIIF sites nu
   assert.equal(iiifKeyForUrl(null), null);
 });
 
+test("iiifKeyForUrl: NTNU records", () => {
+  assert.equal(iiifKeyForUrl("https://ntnu.tind.io/record/366535?ln=en&v=uv"), "nt:366535");
+  assert.equal(iiifKeyForUrl("http://ntnu.tind.io/record/366535"), "nt:366535");
+  assert.equal(iiifKeyForUrl("https://ntnu.tind.io/search?p=366535"), null);
+});
+
 test("iiifKeyForUrl: NorS folder links", () => {
   assert.equal(iiifKeyForUrl("https://sprogsamlinger.ku.dk/q.php?p=ds/hjem/mapper/7647"), "ns:7647");
   assert.equal(iiifKeyForUrl("http://sprogsamlinger.ku.dk/q.php?p=ds/hjem/mapper/7647"), "ns:7647");

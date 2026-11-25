@@ -177,11 +177,13 @@ The output has this shape:
 Finds the links in the "Links to Database" column that point to a IIIF source
 and keeps the ones whose manifest exists and has images. The site offers its
 image viewer only for those links, whatever the link label says
-("not digitised" labels aren't always right). Four sources are recognised:
+("not digitised" labels aren't always right). Five sources are recognised:
 
 - `manuscripta.se/ms/<id>`: manuscripta's manifest. It also covers Alvin and
   KB images, which manuscripta's manifests point to.
 - `nb.no/items/<id>`: the National Library of Norway's manifest.
+- `ntnu.tind.io/record/<id>`: NTNU University Library's manifest
+  (`https://ntnu.tind.io/nanna/proxy/iiif/manifest/<id>/`).
 - `handrit.is/manuscript/view/<lang>/<id>`: handrit.is has no IIIF, so the
   script writes a manifest for it, `data/iiif/handrit/<id>.json`, from the
   `<facsimile>` of the manuscript's TEI file in a local clone of

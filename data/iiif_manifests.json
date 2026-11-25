@@ -1266,5 +1266,9 @@
  "ns:9905": {
   "manifest": "data/iiif/nors/9905.json",
   "canvases": 213
+ },
+ "nt:366535": {
+  "manifest": "https://ntnu.tind.io/nanna/proxy/iiif/manifest/366535/",
+  "canvases": 318
  }
 }
