@@ -698,10 +698,13 @@
    "Kolderup-Rosenvinge"
   ],
   "year": "1837",
-  "html": "Kolderup-Rosenvinge, J. L. A., ed. 1837. <i>Kong Valdemar den Andens Jydske Lov og Thord Degns Artikler</i>. Samling af gamle danske Love, III. Kjøbenhavn.",
-  "text": "Kolderup-Rosenvinge, J. L. A., ed. 1837. Kong Valdemar den Andens Jydske Lov og Thord Degns Artikler. Samling af gamle danske Love, III. Kjøbenhavn.",
+  "html": "Kolderup-Rosenvinge, J. L. A., ed. 1837. <i>Kong Valdemar den Andens Jydske Lov og Thord Degns Artikler</i>. Samling af gamle danske Love 3. Kjøbenhavn.",
+  "text": "Kolderup-Rosenvinge, J. L. A., ed. 1837. Kong Valdemar den Andens Jydske Lov og Thord Degns Artikler. Samling af gamle danske Love 3. Kjøbenhavn.",
   "zotero": "https://www.zotero.org/groups/nordiclaw/items/7FEJIK48",
-  "short": "Kolderup-Rosenvinge (1837)"
+  "short": "Kolderup-Rosenvinge (1837)",
+  "iiif": [
+   "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10518900/manifest"
+  ]
  },
  {
   "key": "IXSMJZDJ",
@@ -808,7 +811,10 @@
   "html": "Liljegren, Johan Gustaf. 1824. <i>Handlingar ur hans excellence, stats-ministerns, m.m. herr friherre L. v. Engeströms bibliothek. Fjerde häftet</i>. Stockholm.",
   "text": "Liljegren, Johan Gustaf. 1824. Handlingar ur hans excellence, stats-ministerns, m.m. herr friherre L. v. Engeströms bibliothek. Fjerde häftet. Stockholm.",
   "zotero": "https://www.zotero.org/groups/nordiclaw/items/TY6KT6GH",
-  "short": "Liljegren (1824)"
+  "short": "Liljegren (1824)",
+  "iiif": [
+   "https://digitalt.kb.se/dark-37804674/manifest"
+  ]
  },
  {
   "key": "JRRUFNKN",
@@ -1269,10 +1275,13 @@
    "Storm"
   ],
   "year": "1885",
-  "html": "Storm, Gustav, ed. 1885. <i>Norges gamle Love indtil 1387</i>. IV. Christiania.",
-  "text": "Storm, Gustav, ed. 1885. Norges gamle Love indtil 1387. IV. Christiania.",
+  "html": "Storm, Gustav, ed. 1885. <i>Norges gamle Love indtil 1387</i>. Vol. 4. Christiania.",
+  "text": "Storm, Gustav, ed. 1885. Norges gamle Love indtil 1387. Vol. 4. Christiania.",
   "zotero": "https://www.zotero.org/groups/nordiclaw/items/2TCAUJ6P",
-  "short": "Storm (1885)"
+  "short": "Storm (1885)",
+  "iiif": [
+   "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10518897/manifest"
+  ]
  },
  {
   "key": "4X2IYQCL",
@@ -1324,10 +1333,13 @@
    "Thorsen"
   ],
   "year": "1852",
-  "html": "Thorsen, P. G., ed. 1852. <i>Valdemars sællandske Lov og Absalons sællandske Kirkelov</i>. Nordiske Oldskrifter, XIII. København.",
-  "text": "Thorsen, P. G., ed. 1852. Valdemars sællandske Lov og Absalons sællandske Kirkelov. Nordiske Oldskrifter, XIII. København.",
+  "html": "Thorsen, P. G., ed. 1852. <i>Valdemars sællandske Lov og Absalons sællandske Kirkelov</i>. Nordiske Oldskrifter 13. København.",
+  "text": "Thorsen, P. G., ed. 1852. Valdemars sællandske Lov og Absalons sællandske Kirkelov. Nordiske Oldskrifter 13. København.",
   "zotero": "https://www.zotero.org/groups/nordiclaw/items/BKT8DNQG",
-  "short": "Thorsen (1852)"
+  "short": "Thorsen (1852)",
+  "iiif": [
+   "https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb10036734/manifest"
+  ]
  },
  {
   "key": "H9C7GT9X",
