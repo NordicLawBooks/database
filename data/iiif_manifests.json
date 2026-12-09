@@ -183,10 +183,6 @@
   "manifest": "data/iiif/handrit/AM04-0060.json",
   "canvases": 214
  },
- "hr:am04-0065": {
-  "manifest": "data/iiif/handrit/AM04-0065.json",
-  "canvases": 205
- },
  "hr:am04-0069": {
   "manifest": "data/iiif/handrit/AM04-0069.json",
   "canvases": 182
