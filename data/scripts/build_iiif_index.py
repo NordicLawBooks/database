@@ -74,7 +74,7 @@ USER_AGENT = "NordicLaw-iiif-index/1.0"
 
 # handrit.is: links -> TEI files in a Handrit/Manuscripts clone -> static manifests.
 HANDRIT_LINK_RE = re.compile(r"^https?://(?:www\.)?handrit\.is/manuscript/view/[a-z]{2}/([^/#?\s]+)", re.I)
-HANDRIT_TEI_RE = re.compile(r"^(.+)-(?:is|da|en)\.xml$")
+HANDRIT_TEI_RE = re.compile(r"^(.+)-(is|da|en)\.xml$")
 HANDRIT_DIR = "data/iiif/handrit"  # relative to the repo root (and the site root)
 SITE_URL = "https://nordiclawbooks.github.io/database/"  # the manifests' public ids
 TEI = "{http://www.tei-c.org/ns/1.0}"
@@ -227,8 +227,10 @@ def handrit_facsimile(path: Path) -> tuple[str, str, list[dict]] | None:
     return ident, idno, surfaces
 
 
-def handrit_manifest(ident: str, shelfmark: str, surfaces: list[dict]) -> dict:
-    """A IIIF Presentation 3 manifest for handrit.is images (no image service)."""
+def handrit_manifest(ident: str, shelfmark: str, surfaces: list[dict], lang: str) -> dict:
+    """A IIIF Presentation 3 manifest for handrit.is images (no image service).
+    lang is that of the TEI record the images came from: handrit.is only has a
+    page for a language the manuscript has a record in."""
     mid = f"{SITE_URL}{HANDRIT_DIR}/{ident}.json"
     items = []
     for i, s in enumerate(surfaces):
@@ -250,7 +252,7 @@ def handrit_manifest(ident: str, shelfmark: str, surfaces: list[dict]) -> dict:
         "@context": "http://iiif.io/api/presentation/3/context.json",
         "id": mid, "type": "Manifest",
         "label": {"none": [shelfmark]},
-        "homepage": [{"id": f"https://handrit.is/manuscript/view/is/{ident}", "type": "Text",
+        "homepage": [{"id": f"https://handrit.is/manuscript/view/{lang}/{ident}", "type": "Text",
                       "label": {"none": [f"{shelfmark} on handrit.is"]}, "format": "text/html"}],
         "requiredStatement": {"label": {"en": ["Images"]}, "value": {"en": ["handrit.is"]}},
         "behavior": ["paged"],
@@ -266,16 +268,16 @@ def build_handrit(ids: set[str], clone: Path, repo_root: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     entries, written = {}, set()
     for key in sorted(ids):
-        best = None
+        best, lang = None, None
         for path in sorted(tei.get(key, [])):
             fac = handrit_facsimile(path)
             if fac and (best is None or len(fac[2]) > len(best[2])):
-                best = fac
+                best, lang = fac, HANDRIT_TEI_RE.match(path.name).group(2)
         if not best:
             continue
         ident, shelfmark, surfaces = best
         name = f"{ident}.json"
-        manifest = handrit_manifest(ident, shelfmark, surfaces)
+        manifest = handrit_manifest(ident, shelfmark, surfaces, lang)
         (out_dir / name).write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         written.add(name)
         entries[f"hr:{key}"] = {"manifest": f"{HANDRIT_DIR}/{name}", "canvases": len(surfaces)}
